@@ -1,0 +1,10 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Pretty-print errors off in production
+php_flag display_errors Off
+
+# Basic JSON default for /api/*
+<FilesMatch "\.php$">
+  Header set X-Content-Type-Options "nosniff"
+</FilesMatch>
