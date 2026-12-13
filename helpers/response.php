@@ -23,8 +23,9 @@ function cors(): void {
     // InfinityFree is same-origin (frontend served from same host if built there).
     // If you host the Vue site on a different domain, add it here:
     header('Access-Control-Allow-Origin: *');
-    header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-    header('Access-Control-Allow-Headers: Content-Type, X-Admin-Token');
+    header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS');
+    header('Access-Control-Allow-Headers: Content-Type, X-Admin-Token, Authorization');
+    header('Access-Control-Max-Age: 86400');
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
         http_response_code(204);
         exit;

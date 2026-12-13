@@ -25,8 +25,8 @@ if ($category !== '' && $category !== 'all') {
 if ($search !== '') {
     // Match against name / description / properties / colors / price / stock
     $like = '%' . $search . '%';
-    $where[] = '(p.name LIKE ? OR p.description LIKE ? OR p.properties LIKE ? OR p.colors LIKE ? OR CAST(p.price AS CHAR) LIKE ? OR CAST(p.stock AS CHAR) LIKE ?)';
-    array_push($args, $like, $like, $like, $like, $like, $like);
+    $where[] = '(p.name LIKE ? OR p.description LIKE ? OR p.properties LIKE ? OR p.colors LIKE ? OR CAST(p.price AS CHAR) LIKE ? OR CAST(p.syp_price AS CHAR) LIKE ? OR CAST(p.stock AS CHAR) LIKE ?)';
+    array_push($args, $like, $like, $like, $like, $like, $like, $like);
 }
 
 $sql = 'SELECT p.*, c.name AS category_name
@@ -47,6 +47,7 @@ $out = array_map(function ($r) {
         'category'    => $r['category_id'],
         'categoryName'=> $r['category_name'],
         'price'       => (float)$r['price'],
+        'sypPrice'    => (float)$r['syp_price'],
         'stock'       => (int)$r['stock'],
         'properties'  => $r['properties'] === '' ? [] : explode(',', $r['properties']),
         'description' => $r['description'],

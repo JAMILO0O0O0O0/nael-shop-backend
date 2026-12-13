@@ -6,10 +6,24 @@
 // define('DB_NAME', 'if0_XXXXXXX_maaz');        // e.g. if0_12345678_maaz
 // define('DB_USER', 'if0_XXXXXXX');             // e.g. if0_12345678
 // define('DB_PASS', 'YOUR_MYSQL_PASSWORD');     // the password you set
+
+
+//------------------------------------------------------------------------------
+//------------------------------------------------------------------------------
+//This connections is working successfully for infinity_free
+//------------------------------------------------------------------------------
+//------------------------------------------------------------------------------
 define('DB_HOST', 'sql307.infinityfree.com'); // e.g. sql123.infinityfree.com
 define('DB_NAME', 'if0_43259885_nael_store_db');        // e.g. if0_12345678_maaz
 define('DB_USER', 'if0_43259885');             // e.g. if0_12345678
 define('DB_PASS', 'xP3xdGFRW8FT');     // the password you set
+//------------------------------------------------------------------------------
+//------------------------------------------------------------------------------
+
+// define('DB_HOST', 'localhost'); // note: without port wamp
+// define('DB_NAME', 'if0_43259885_nael_store_db');
+// define('DB_USER', 'root');
+// define('DB_PASS', '');
 
 function db() {
     static $pdo = null;
